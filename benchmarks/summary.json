@@ -1,0 +1,23 @@
+{
+  "python": "3.12.3",
+  "seeded_boards": 48,
+  "reference": "822fa9a44ef64ff87b1ff32a13e947114796016e",
+  "expansion_limit": 20000,
+  "repeats": 5,
+  "cpp_runs": 336,
+  "bfs": {
+    "pairs": 24,
+    "solved": 24,
+    "median_paired_ratio": 16.09
+  },
+  "astar": {
+    "pairs": 48,
+    "solved": 48,
+    "median_paired_ratio": 15.21
+  },
+  "matched_bfs_astar": {
+    "count": 24,
+    "bfs_expanded": 39377,
+    "astar_expanded": 134
+  }
+}
