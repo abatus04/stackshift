@@ -1,9 +1,22 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import { loadEngine } from '../site/engine.js';
 const wasm = await loadEngine(fs.readFileSync('site/solver.wasm'));
 const runs = JSON.parse(fs.readFileSync('benchmarks/runs.json', 'utf8'));
 const decode = s => s.split(',').map(c => c === '-' ? '' : c);
+if (process.argv.includes('--native')) {
+  const raw = execFileSync('build/stackshift', [], {
+    input: runs.map(r=>r.request).join('\n')+'\n', encoding:'utf8',
+  });
+  const current = raw.trim().split('\n').map(line => JSON.parse(line));
+  assert.equal(current.length, runs.length);
+  runs.forEach((ref,i) => {
+    for (const k of ['status','expanded','moves','frontier'])
+      assert.deepEqual(current[i][k], ref[k], 'native ' + ref.request);
+  });
+  console.log('Fresh native results match all recorded paths.');
+}
 let steps = 0;
 for (const record of runs) {
   const [name, flags, budget, height, targets, layout] = record.request.split(' ');

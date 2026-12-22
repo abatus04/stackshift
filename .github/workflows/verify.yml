@@ -1,0 +1,56 @@
+name: Verify and publish
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: stackshift-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build the native executable
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel 2
+      - name: Compare shortest paths with the independent oracle
+        run: ctest --test-dir build -V
+      - name: Compile the same engine to WebAssembly
+        run: |
+          curl -fLsS --retry 3 https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-24/wasi-sdk-24.0-x86_64-linux.tar.gz -o "$RUNNER_TEMP/wasi.tgz"
+          echo "c6c38aab56e5de88adf6c1ebc9c3ae8da72f88ec2b656fb024eda8d4167a0bc5  $RUNNER_TEMP/wasi.tgz" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/wasi"
+          tar -xzf "$RUNNER_TEMP/wasi.tgz" --strip-components=1 -C "$RUNNER_TEMP/wasi"
+          WASI_SDK_PATH="$RUNNER_TEMP/wasi" bash scripts/build-web.sh
+      - name: Verify native and browser routes
+        run: |
+          node --check site/app.js
+          node --check site/yard.js
+          node --check site/worker.js
+          node tests/parity.mjs --native
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: site
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
