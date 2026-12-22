@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 344" font-family="system-ui,sans-serif" role="img"><title>Expansions and moves for five search configurations</title>
+<rect x="0" y="0" width="920.00" height="344.00" fill="#142e40" rx="16"/>
+<text x="30" y="42" font-size="24" fill="white" font-weight="750" text-anchor="start">Search effort and route length</text>
+<text x="30" y="70" font-size="15" fill="#c8dce1" font-weight="500" text-anchor="start">Totals across 48 common yards, with stack symmetry enabled.</text>
+<text x="213" y="111" font-size="13" fill="#c8dce1" font-weight="700" text-anchor="start">STATES EXPANDED</text>
+<text x="592" y="111" font-size="13" fill="#c8dce1" font-weight="700" text-anchor="start">CRANE MOVES</text>
+<text x="30" y="146" font-size="16" fill="white" font-weight="600" text-anchor="start">A*</text>
+<rect x="213" y="133" width="176.75" height="16.00" fill="#7cd3cb" rx="3"/>
+<text x="400" y="146" font-size="15" fill="white" font-weight="600" text-anchor="start">707</text>
+<rect x="592" y="133" width="183.20" height="16.00" fill="#ffba43" rx="3"/>
+<text x="785" y="146" font-size="15" fill="white" font-weight="600" text-anchor="start">458</text>
+<text x="30" y="187" font-size="16" fill="white" font-weight="600" text-anchor="start">IDA*</text>
+<rect x="213" y="174" width="271.75" height="16.00" fill="#7cd3cb" rx="3"/>
+<text x="495" y="187" font-size="15" fill="white" font-weight="600" text-anchor="start">1,087</text>
+<rect x="592" y="174" width="183.20" height="16.00" fill="#ffba43" rx="3"/>
+<text x="785" y="187" font-size="15" fill="white" font-weight="600" text-anchor="start">458</text>
+<text x="30" y="228" font-size="16" fill="white" font-weight="600" text-anchor="start">IDA* + table</text>
+<rect x="213" y="215" width="222.00" height="16.00" fill="#7cd3cb" rx="3"/>
+<text x="445" y="228" font-size="15" fill="white" font-weight="600" text-anchor="start">888</text>
+<rect x="592" y="215" width="183.20" height="16.00" fill="#ffba43" rx="3"/>
+<text x="785" y="228" font-size="15" fill="white" font-weight="600" text-anchor="start">458</text>
+<text x="30" y="269" font-size="16" fill="white" font-weight="600" text-anchor="start">Greedy</text>
+<rect x="213" y="256" width="140.25" height="16.00" fill="#7cd3cb" rx="3"/>
+<text x="363" y="269" font-size="15" fill="white" font-weight="600" text-anchor="start">561</text>
+<rect x="592" y="256" width="224.40" height="16.00" fill="#ffba43" rx="3"/>
+<text x="826" y="269" font-size="15" fill="white" font-weight="600" text-anchor="start">561</text>
+<text x="30" y="310" font-size="16" fill="white" font-weight="600" text-anchor="start">Weighted A*</text>
+<rect x="213" y="297" width="127.25" height="16.00" fill="#7cd3cb" rx="3"/>
+<text x="350" y="310" font-size="15" fill="white" font-weight="600" text-anchor="start">509</text>
+<rect x="592" y="297" width="186.40" height="16.00" fill="#ffba43" rx="3"/>
+<text x="788" y="310" font-size="15" fill="white" font-weight="600" text-anchor="start">466</text>
+</svg>
