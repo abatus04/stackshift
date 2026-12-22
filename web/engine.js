@@ -1,7 +1,7 @@
 // Shared ABI for the browser worker and the parity tests.
 export async function loadEngine(bytes) {
   // The WASI C++ runtime links stdio even though the solver never opens a file.
-// Advertise no descriptors (WASI EBADF). No filesystem access is required.
+  // Advertise no descriptors (WASI EBADF). No filesystem access is required.
   const badFd = () => 8;
   const { instance } = await WebAssembly.instantiate(bytes, {
     wasi_snapshot_preview1: { fd_write: badFd, fd_close: badFd, fd_seek: badFd },

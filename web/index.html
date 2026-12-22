@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142f42">
+<title>StackShift · Container yard</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav>
+  <a class="brand" href="./"><img src="mark.svg" width="36" alt="">StackShift</a>
+  <button id="how"><span class="circ">?</span> How to play</button>
+  <a class="source" href="https://github.com/abatus04/stackshift" target="_blank" rel="noopener">GitHub ↗</a>
+</nav></header>
+<main>
+  <section class="top">
+    <div><p class="eyebrow" id="meta">CONTAINER YARD</p><h1 id="title">East Wharf</h1></div>
+    <div class="actions">
+      <select id="level" aria-label="Puzzle difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option><option disabled hidden>Custom</option></select>
+      <button id="new">Shuffle</button><button id="custom">Custom yard</button>
+    </div>
+  </section>
+  <div class="columns">
+    <section class="card yard">
+      <div class="strip">
+        <div class="dispatch"><div class="eyebrow">RETRIEVAL ORDER</div><div id="targets"></div></div>
+        <div class="counter"><div class="eyebrow">MOVES</div><b id="moves">0</b></div>
+        <div class="counter"><div class="eyebrow">BEST</div><b id="best">–</b></div>
+      </div>
+      <div class="scene">
+        <svg id="board" viewBox="0 0 800 424" aria-label="Crane and stacks"></svg>
+        <div id="zones"></div>
+      </div>
+      <div class="manual">
+        <button class="truck" id="take" disabled>Retrieve</button>
+        <p id="status" role="status">Loading C++ engine…</p>
+        <div class="actions"><button id="undo">↶ Undo</button><button id="reset">Reset</button></div>
+      </div>
+    </section>
+    <aside class="card analysis">
+      <div class="split"><h2>Solver comparison</h2><span class="live" id="live">Loading</span></div>
+      <p class="muted">Choose a solver to preview its route.</p>
+      <div class="row legend"><span>Algorithm</span><span>Moves</span><span>Expanded</span></div>
+      <div id="methods"></div>
+      <div class="metrics">
+        <div><small>Time</small><b id="time">–</b></div>
+        <div><small>Peak heap</small><b id="bytes">–</b></div>
+        <div><small>Pruned</small><b id="pruned">–</b></div>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="sym" checked> Stack symmetry</label>
+        <label><input type="checkbox" id="tt" checked> IDA* table</label>
+      </div>
+      <div id="note"></div>
+      <div class="transport">
+        <button id="play" class="primary" disabled>▶ Play solution</button><button id="step" disabled>Step ›</button>
+        <select id="speed" aria-label="Animation speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+      </div>
+    </aside>
+  </div>
+  <section class="card timeline">
+    <div class="split"><h2 id="plan">Planned moves</h2><span class="muted" id="progress"></span></div>
+    <div id="route"></div>
+  </section>
+  <footer>StackShift &nbsp; / &nbsp; C++20 · WebAssembly <a href="https://github.com/abatus04/stackshift/blob/main/benchmarks/summary.json" target="_blank" rel="noopener">Benchmark data ↗</a></footer>
+</main>
+<dialog id="guide"><form method="dialog"><div class="split"><h2>How to play</h2><button aria-label="Close">✕</button></div>
+  <p>Load the highlighted containers in the listed order with as few crane moves as possible. Stacks read from bottom to top.</p>
+  <ol>
+    <li>Select a column, then another column with space to relocate the top container.</li>
+    <li>When the next requested container is on top, select its column and press <b>Retrieve</b>. Each operation counts as one move.</li>
+    <li>Use <b>Step</b> for a hint or <b>Play solution</b> for a complete replay. Pause between moves to take over.</li>
+  </ol>
+  <p>Press a number key to select a column. Press Enter outside a control to retrieve, or Escape to cancel selection.</p>
+  <h3>Reading the comparison</h3>
+  <p>Each comparison starts from the current yard. Replay holds those results until you pause or finish. BFS, A* and IDA* find shortest paths. Greedy and Weighted A* can trade optimality for fewer expansions. A dash means no route was returned within the limits.</p>
+  <p>Time includes the WebAssembly call and result decoding. Peak heap counts live search-container allocations. Pruned counts duplicate visits. Each search has a 30,000 expansion budget and a separate storage cap.</p>
+  <button class="primary">Got it</button>
+</form></dialog>
+<dialog id="editor"><form id="form">
+  <div class="split"><h2>Custom yard</h2><button id="cancel" type="button" aria-label="Close">✕</button></div>
+  <label>Stacks, bottom to top<input id="layout" type="text" required maxlength="60" spellcheck="false"></label>
+  <p>Separate 2–6 stacks with commas. Use a dash for an empty stack. Each letter A–Z may appear once. Example: AB,CD,E,-</p>
+  <label>Retrieval order<input id="order" type="text" maxlength="26" required></label>
+  <label>Stack capacity<input id="height" type="number" min="1" max="6" required></label>
+  <p role="alert" id="error"></p>
+  <button class="primary">Load yard</button>
+</form></dialog>
+<script type="module" src="app.js"></script>
+</body></html>
